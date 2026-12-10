@@ -24,6 +24,17 @@ from eurybia.utils.model_drift import catboost_hyperparameter_init, catboost_hyp
 from eurybia.utils.statistical_tests import chisq_test, compute_js_divergence, ksmirnov_test
 from eurybia.utils.utils import base_100, cat_features_indices, is_text_like, train_test_split_concat
 
+EURYBIA_ONLY_COLOR_KEYS = frozenset(
+    {
+        "datadrift_historical",
+        "featimportance_colorscale",
+        "scatter_line",
+        "scatter_plot",
+        "univariate_cat_bar",
+        "univariate_cont_bar",
+    }
+)
+
 
 class SmartDrift:
     """Compute drift with the main Eurybia object.
@@ -337,7 +348,7 @@ class SmartDrift:
         self.xpl.compile(x=x_test, y_target=y_test)
         self.xpl.explainer.compute_features_import(force=True)
 
-        self.xpl.define_style(colors_dict=self.colors_dict)
+        self._define_explainer_style()
         self.datadrift_classifier = datadrift_classifier
         if self.deployed_model:
             self.df_predict = self._predict(deployed_model=self.deployed_model, encoding=self.encoding)
@@ -726,7 +737,12 @@ class SmartDrift:
         self.colors_dict.update(new_colors_dict)
         self.plot.define_style_attributes(colors_dict=self.colors_dict)
 
-        self.xpl.define_style(colors_dict=self.colors_dict)
+        self._define_explainer_style()
+
+    def _define_explainer_style(self) -> None:
+        self.xpl.define_style(
+            colors_dict={key: value for key, value in self.colors_dict.items() if key not in EURYBIA_ONLY_COLOR_KEYS}
+        )
 
     def save(self, path: str) -> None:
         """Save the SmartDrift object to disk using a pickle file.

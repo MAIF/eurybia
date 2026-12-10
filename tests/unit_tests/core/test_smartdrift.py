@@ -403,7 +403,10 @@ class TestSmartDrift(unittest.TestCase):
         assert sd.plot.style_dict["scatter_line"] == colors_dict["scatter_line"]
         assert sd.plot.style_dict["featimportance_colorscale"] == colors_dict["featimportance_colorscale"]
         assert sd.plot.style_dict["contrib_colorscale"] == colors_dict["contrib_colorscale"]
-        # not testing the shapash.explainer.smart_explainer
+        assert sd.xpl.colors_dict["confusion_matrix_colorscale"] == colors_dict["confusion_matrix_colorscale"]
+        sd.define_style(colors_dict={"title_color": "rgb(10, 20, 30)"})
+        assert sd.xpl.colors_dict["title_color"] == "rgb(10, 20, 30)"
+        assert sd.plot.style_dict["dict_title"]["font"]["color"] == "rgb(10, 20, 30)"
 
     def test_datetime_column_transformation(self):
         """

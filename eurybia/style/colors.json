@@ -14,6 +14,11 @@
       "rgba(129, 64, 0, 0.9)",
       "rgba(0, 98, 128, 0.9)"
     ],
+    "confusion_matrix_colorscale": [
+      "rgb(255, 255, 255)",
+      "rgb(244, 192, 0)",
+      "rgb(255, 166, 17)"
+    ],
     "contrib_colorscale": [
       "rgb(168, 84, 0)",
       "rgb(204, 102, 0)",
@@ -28,7 +33,7 @@
       "rgb(0, 70, 92)"
     ],
     "contrib_distribution": "rgb(211, 211, 211)",
-    "datadrift_historical": "rgba(0,154,203,255)",
+    "datadrift_historical": "rgba(0,154,203,1)",
     "featimportance_colorscale": [
       [
         0.0,
@@ -116,11 +121,6 @@
       "0": "rgba(0, 70, 92, 0.9)",
       "1": "rgba(168, 84, 0, 0.9)"
     },
-    "report_confusion_matrix": [
-      "rgb(255, 255, 255)",
-      "rgb(244, 192, 0)",
-      "rgb(255, 166, 17)"
-    ],
     "report_feature_distribution": {
       "pred": "rgba(230, 111, 0, 0.9)",
       "test": "rgba(230, 111, 0, 0.9)",
@@ -131,18 +131,18 @@
       "horizontal": "rgba(17, 136, 240, 0.8)",
       "vertical": "rgba(240, 82, 65, 0.8)"
     },
-    "scatter_plot": "rgba(0,154,203,255)",
+    "scatter_plot": "rgba(0,154,203,1)",
     "stability_bar": {
       "0": "rgba(230, 111, 0, 0.9)",
       "1": "rgba(0, 154, 203, 0.9)"
     },
     "title_color": "rgb(50, 50, 50)",
     "univariate_cat_bar": {
-      "1": "rgba(0,154,203,255)",
+      "1": "rgba(0,154,203,1)",
       "2": "rgba(223, 103, 0, 0.8)"
     },
     "univariate_cont_bar": {
-      "1": "rgba(0,154,203,255)",
+      "1": "rgba(0,154,203,1)",
       "2": "rgba(223, 103, 0, 0.8)"
     },
     "violin_area_classif": {
