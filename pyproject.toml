@@ -36,7 +36,7 @@ dependencies = [
 [project.optional-dependencies] # Optional
 all = ["eurybia[dev, test]"]
 dev = ["pre-commit", "mypy==2.4.1", "ruff==0.17.5"]
-test = ["pytest>=8", "pytest-cov>=6"]
+test = ["category-encoders>=2.13", "pytest>=8", "pytest-cov>=6"]
 
 [tool.setuptools]
 package-dir = {"" = "."}

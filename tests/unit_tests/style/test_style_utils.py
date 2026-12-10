@@ -18,8 +18,12 @@ class TestStyle_utils(unittest.TestCase):
         check rgb() or rgba() format of a str variable
         """
         matching = re.match(r"^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+(?:\.\d+)?))?\)$", string_val)
-        matching = False if matching is None else True
-        return matching
+        if matching is None:
+            return False
+        red, green, blue, alpha = matching.groups()
+        return all(int(component) <= 255 for component in (red, green, blue)) and (
+            alpha is None or float(alpha) <= 1
+        )
 
     def test_colors_loading(self):
         """
